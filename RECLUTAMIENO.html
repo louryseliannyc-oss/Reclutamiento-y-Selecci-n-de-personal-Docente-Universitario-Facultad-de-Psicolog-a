@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reclutamiento y Selección - Docente de Psicología</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            background: white;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow-y: auto;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin: 20px 0 15px 0;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.3em;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h4 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .list-item {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .list-item strong {
+            color: #764ba2;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .timeline-date {
+            background: #667eea;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-right: 20px;
+            font-weight: bold;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .column-content {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-text {
+            font-size: 2em;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <div class="slide-number">1 / 15</div>
+            <div class="logo">
+                <div class="logo-text">🎓 UGMA</div>
+            </div>
+            <h1>RECLUTAMIENTO Y SELECCIÓN</h1>
+            <h2>Docente de Psicología</h2>
+            <div class="subtitle">Universidad Nororiental Privada "Gran Mariscal de Ayacucho"</div>
+            <div class="highlight-box">
+                <strong>Sede: Cumaná, Estado Sucre</strong><br>
+                8 Vacantes Disponibles | Inicio: Marzo 2026
+            </div>
+        </div>
+
+        <!-- Slide 2: Contexto Institucional -->
+        <div class="slide">
+            <div class="slide-number">2 / 15</div>
+            <h2>Contexto Institucional</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">38</div>
+                    <div class="stat-label">Años de Experiencia</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Vacantes</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">2026</div>
+                    <div class="stat-label">Año de Inicio</div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                La UGMA se encuentra en proceso de expansión de la Facultad de Psicología, buscando profesionales comprometidos con la excelencia académica
+            </div>
+        </div>
+
+        <!-- Slide 3: Perfil del Cargo - Responsabilidades -->
+        <div class="slide">
+            <div class="slide-number">3 / 15</div>
+            <h2>Perfil del Cargo: Responsabilidades</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h4>📚 Docencia</h4>
+                    <p>Impartir clases teóricas y prácticas en asignaturas de Psicología</p>
+                </div>
+                <div class="card">
+                    <h4>📋 Planificación</h4>
+                    <p>Diseñar programas académicos alineados con el pensum</p>
+                </div>
+                <div class="card">
+                    <h4>📊 Evaluación</h4>
+                    <p>Evaluar el desempeño académico de estudiantes</p>
+                </div>
+                <div class="card">
+                    <h4>🔬 Investigación</h4>
+                    <p>Participar en actividades de investigación y extensión</p>
+                </div>
+                <div class="card">
+                    <h4>👥 Tutoría</h4>
+                    <p>Realizar tutorías y orientación profesional</p>
+                </div>
+                <div class="card">
+                    <h4>📖 Actualización</h4>
+                    <p>Mantenerse al día en avances científicos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Perfil del Cargo - Requisitos -->
+        <div class="slide">
+            <div class="slide-number">4 / 15</div>
+            <h2>Requisitos del Puesto</h2>
+            <div class="two-column">
+                <div class="column-content">
+                    <h3>Formación Académica</h3>
+                    <ul>
+                        <li>Licenciatura en Psicología (obligatorio)</li>
+                        <li>Postgrado en Psicología o Educación</li>
+                        <li>Colegiado activo</li>
+                    </ul>
+                    <h3>Experiencia</h3>
+                    <ul>
+                        <li>2+ años en docencia universitaria</li>
+                        <li>3+ años ejerciendo Psicología</li>
+                        <li>Experiencia en investigación</li>
+                    </ul>
+                </div>
+                <div class="column-content">
+                    <h3>Conocimientos</h3>
+                    <ul>
+                        <li>Teorías psicológicas</li>
+                        <li>Metodologías de enseñanza</li>
+                        <li>Herramientas tecnológicas educativas</li>
+                        <li>Diseño instruccional</li>
+                        <li>Estadística aplicada</li>
+                    </ul>
+                    <h3>Otros</h3>
+                    <ul>
+                        <li>Disponibilidad horaria</li>
+                        <li>Residencia en Cumaná</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Competencias Clave -->
+        <div class="slide">
+            <div class="slide-number">5 / 15</div>
+            <h2>Competencias Clave</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h4>💬 Comunicación Efectiva</h4>
+                    <p>Oral y escrita de alta calidad</p>
+                </div>
+                <div class="card">
+                    <h4>❤️ Empatía</h4>
+                    <p>Habilidades interpersonales sobresalientes</p>
+                </div>
+                <div class="card">
+                    <h4>🧠 Pensamiento Crítico</h4>
+                    <p>Análisis y resolución de problemas</p>
+                </div>
+                <div class="card">
+                    <h4>⚖️ Ética Profesional</h4>
+                    <p>Compromiso deontológico</p>
+                </div>
+                <div class="card">
+                    <h4>👨‍🏫 Liderazgo</h4>
+                    <p>Capacidad de motivar</p>
+                </div>
+                <div class="card">
+                    <h4>🔄 Adaptabilidad</h4>
+                    <p>Apertura al cambio e innovación</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Estrategia de Reclutamiento -->
+        <div class="slide">
+            <div class="slide-number">6 / 15</div>
+            <h2>Estrategia de Reclutamiento</h2>
+            <h3>Canales de Reclutamiento</h3>
+            <div class="two-column">
+                <div class="column-content">
+                    <h4 style="color: #667eea;">Externos (Principal)</h4>
+                    <ul>
+                        <li>Portales especializados (Bumeran, CompuTrabajo, Indeed)</li>
+                        <li>LinkedIn y redes sociales</li>
+                        <li>Colegio de Psicólogos</li>
+                        <li>Página web UGMA</li>
+                        <li>Referidos</li>
+                    </ul>
+                </div>
+                <div class="column-content">
+                    <h4 style="color: #764ba2;">Internos (Secundario)</h4>
+                    <ul>
+                        <li>Docentes actuales con interés en traslado</li>
+                        <li>Profesores por horas buscando tiempo completo</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight-box">
+                Publicación: 15 nov - 15 dic 2025 | Fecha límite: 15 enero 2026
+            </div>
+        </div>
+
+        <!-- Slide 7: Proceso de Preselección -->
+        <div class="slide">
+            <div class="slide-number">7 / 15</div>
+            <h2>Proceso de Preselección</h2>
+            <h3>Criterios de Evaluación de CV (100 puntos)</h3>
+            <table>
+                <tr>
+                    <th>Criterio</th>
+                    <th>Puntaje Máximo</th>
+                </tr>
+                <tr>
+                    <td>Formación Académica</td>
+                    <td>25 puntos</td>
+                </tr>
+                <tr>
+                    <td>Experiencia profesional en Psicología</td>
+                    <td>20 puntos</td>
+                </tr>
+                <tr>
+                    <td>Experiencia docente universitaria</td>
+                    <td>20 puntos</td>
+                </tr>
+                <tr>
+                    <td>Certificaciones y capacitaciones</td>
+                    <td>10 puntos</td>
+                </tr>
+                <tr>
+                    <td>Investigaciones y publicaciones</td>
+                    <td>10 puntos</td>
+                </tr>
+                <tr>
+                    <td>Idiomas y herramientas tecnológicas</td>
+                    <td>10 puntos</td>
+                </tr>
+                <tr>
+                    <td>Presentación del CV</td>
+                    <td>5 puntos</td>
+                </tr>
+            </table>
+            <div class="highlight-box">
+                Puntaje mínimo para avanzar: 60 puntos
+            </div>
+        </div>
+
+        <!-- Slide 8: Pruebas de Conocimiento -->
+        <div class="slide">
+            <div class="slide-number">8 / 15</div>
+            <h2>Pruebas de Conocimiento</h2>
+            <div class="list-item">
+                <strong>1. Prueba Escrita (60 min)</strong><br>
+                30 preguntas de opción múltiple + 5 preguntas de desarrollo sobre teorías psicológicas, metodología e investigación
+            </div>
+            <div class="list-item">
+                <strong>2. Micro-clase (30 min)</strong><br>
+                Preparación y presentación de una clase de 15 minutos. Se evalúa: dominio del contenido, metodología didáctica, recursos y comunicación
+            </div>
+            <div class="list-item">
+                <strong>3. Competencias Digitales (20 min)</strong><br>
+                Uso de plataformas LMS (Moodle), creación de material educativo digital, manejo de videoconferencias
+            </div>
+        </div>
+
+        <!-- Slide 9: Entrevistas -->
+        <div class="slide">
+            <div class="slide-number">9 / 15</div>
+            <h2>Proceso de Entrevistas</h2>
+            <div class="two-column">
+                <div class="column-content">
+                    <h3>Entrevista Preliminar</h3>
+                    <p><strong>Objetivo:</strong> Verificar requisitos básicos</p>
+                    <p><strong>Duración:</strong> 20-30 minutos</p>
+                    <p><strong>Aspectos clave:</strong></p>
+                    <ul>
+                        <li>Motivación</li>
+                        <li>Experiencia profesional</li>
+                        <li>Disponibilidad</li>
+                        <li>Expectativas salariales</li>
+                        <li>Conocimientos tecnológicos</li>
+                    </ul>
+                </div>
+                <div class="column-content">
+                    <h3>Entrevista Personal</h3>
+                    <p><strong>Tipo:</strong> Por competencias (STAR)</p>
+                    <p><strong>Duración:</strong> 45-60 minutos</p>
+                    <p><strong>Panel:</strong> Director de Facultad, Coordinador Académico, RRHH</p>
+                    <p><strong>Competencias evaluadas:</strong></p>
+                    <ul>
+                        <li>Comunicación efectiva</li>
+                        <li>Trabajo en equipo</li>
+                        <li>Ética profesional</li>
+                        <li>Creatividad e innovación</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Evaluación y Pruebas Psicométricas -->
+        <div class="slide">
+            <div class="slide-number">10 / 15</div>
+            <h2>Evaluación de Capacidades</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h4>🧩 Test de Personalidad</h4>
+                    <p>16PF-5 o Big Five para evaluar rasgos relevantes</p>
+                </div>
+                <div class="card">
+                    <h4>💭 Inteligencia Emocional</h4>
+                    <p>TMMS-24 para medir gestión emocional</p>
+                </div>
+                <div class="card">
+                    <h4>🎭 Assessment Center</h4>
+                    <p>Role-playing y casos situacionales</p>
+                </div>
+                <div class="card">
+                    <h4>⚡ Valores Organizacionales</h4>
+                    <p>Alineación con cultura UGMA</p>
+                </div>
+                <div class="card">
+                    <h4>💻 Competencias Digitales</h4>
+                    <p>Prueba práctica de herramientas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Criterios de Decisión -->
+        <div class="slide">
+            <div class="slide-number">11 / 15</div>
+            <h2>Matriz de Evaluación Final</h2>
+            <table>
+                <tr>
+                    <th>Dimensión</th>
+                    <th>Peso</th>
+                    <th>Instrumentos</th>
+                </tr>
+                <tr>
+                    <td>Formación y Experiencia</td>
+                    <td>25%</td>
+                    <td>CV, verificación documental</td>
+                </tr>
+                <tr>
+                    <td>Conocimientos Técnicos</td>
+                    <td>20%</td>
+                    <td>Prueba escrita, micro-clase</td>
+                </tr>
+                <tr>
+                    <td>Competencias Conductuales</td>
+                    <td>20%</td>
+                    <td>Entrevista, tests psicométricos</td>
+                </tr>
+                <tr>
+                    <td>Capacidades Pedagógicas</td>
+                    <td>15%</td>
+                    <td>Micro-clase, entrevista</td>
+                </tr>
+                <tr>
+                    <td>Competencias Digitales</td>
+                    <td>10%</td>
+                    <td>Prueba práctica</td>
+                </tr>
+                <tr>
+                    <td>Ajuste Cultural</td>
+                    <td>10%</td>
+                    <td>Entrevista, prueba de valores</td>
+                </tr>
+            </table>
+            <div class="highlight-box">
+                Puntaje mínimo para selección: 75/100 puntos
+            </div>
+        </div>
+
+        <!-- Slide 12: Verificación de Referencias -->
+        <div class="slide">
+            <div class="slide-number">12 / 15</div>
+            <h2>Verificación de Referencias</h2>
+            <div class="two-column">
+                <div class="column-content">
+                    <h3>Referencias Laborales</h3>
+                    <ul>
+                        <li>Mínimo 2 referencias de supervisores</li>
+                        <li>Contacto telefónico o email</li>
+                        <li>Verificación de fechas y desempeño</li>
+                        <li>Evaluación de recontratabilidad</li>
+                    </ul>
+                    <h3>Referencias Académicas</h3>
+                    <ul>
+                        <li>Directores de departamento previos</li>
+                        <li>Evaluación del desempeño docente</li>
+                        <li>Relación con estudiantes</li>
+                    </ul>
+                </div>
+                <div class="column-content">
+                    <h3>Verificaciones Adicionales</h3>
+                    <ul>
+                        <li>Validación de títulos con instituciones</li>
+                        <li>Verificación de colegiatura vigente</li>
+                        <li>Carta de buena conducta</li>
+                        <li>Certificado de no inhabilitación</li>
+                        <li>Antecedentes laborales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Comunicación de Decisión -->
+        <div class="slide">
+            <div class="slide-number">13 / 15</div>
+            <h2>Comunicación de la Decisión</h2>
+            <div class="list-item">
+                <strong>Candidatos Seleccionados:</strong><br>
+                • Llamada telefónica personal (24-48h)<br>
+                • Reunión para oferta formal escrita (3-5 días)<br>
+                • Plazo de aceptación: 5-7 días hábiles<br>
+                • Envío de cronograma de inducción
+            </div>
+            <div class="list-item">
+                <strong>Candidatos No Seleccionados:</strong><br>
+                • Email personalizado y respetuoso (3-5 días)<br>
+                • Agradecimiento por participación<br>
+                • Retroalimentación constructiva (opcional)<br>
+                • Invitación a futuras oportunidades<br>
+                • Inclusión en base de datos institucional
+            </div>
+        </div>
+
+        <!-- Slide 14: Incorporación -->
+        <div class="slide">
+            <div class="slide-number">14 / 15</div>
+            <h2>Programa de Incorporación</h2>
+            <h3>Contrato Laboral</h3>
+            <div class="list-item">
+                <strong>Tipo:</strong> Tiempo determinado (1 año) con posibilidad de renovación<br>
+                <strong>Período de prueba:</strong> 3 meses<br>
+                <strong>Dedicación:</strong> Tiempo completo (40h) o Medio tiempo (20h)
+            </div>
+            <h3>Inducción (2 días - Semana previa al inicio)</h3>
+            <div class="two-column">
+                <div class="column-content">
+                    <h4>Día 1: Inducción General</h4>
+                    <ul>
+                        <li>Historia y filosofía UGMA</li>
+                        <li>Cultura organizacional</li>
+                        <li>Beneficios y servicios</li>
+                        <li>Tour de instalaciones</li>
+                        <li>Sistemas y tecnología</li>
+                    </ul>
+                </div>
+                <div class="column-content">
+                    <h4>Día 2: Inducción Académica</h4>
+                    <ul>
+                        <li>Estructura de la Facultad</li>
+                        <li>Funciones específicas del cargo</li>
+                        <li>Modelo pedagógico</li>
+                        <li>Encuentro con equipo docente</li>
+                        <li>Asignación de mentor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Capacitación -->
+        <div class="slide">
+            <div class="slide-number">15 / 15</div>
+            <h2>Plan de Capacitación</h2>
+            <h3>Semana 1-2: Capacitación Intensiva</h3>
+            <div class="content-grid">
+                <div class="card">
+                    <h4>📱 Plataformas Educativas</h4>
+                    <p>8 horas - LMS institucional</p>
+                </div>
+                <div class="card">
+                    <h4>📐 Diseño Instruccional</h4>
+                    <p>6 horas - Planificación por competencias</p>
+                </div>
+                <div class="card">
+                    <h4>🎯 Metodologías Activas</h4>
+                    <p>4 horas - ABP, casos, gamificación</p>
+                </div>
+                <div class="card">
+                    <h4>📋 Normativa Académica</h4>
+                    <p>3 horas - Reglamentos y protocolos</p>
+                </div>
+            </div>
+            <h3>Meses 1-3: Acompañamiento Continuo</h3>
+            <div class="list-item">
+                <strong>Programa de Mentoría:</strong> Mentor asignado | Reuniones quincenales | Observación de clases
+            </div>
+            <div class="list-item">
+                <strong>Talleres Mensuales:</strong> Manejo de grupos | Evaluación auténtica | TIC en Psicología
+            </div>
+            <div class="list-item">
+                <strong>Desarrollo Profesional:</strong> Webinars | Congresos | Publicación científica
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            // Scroll to top of slide
+            slides[currentSlide].scrollTop = 0;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
